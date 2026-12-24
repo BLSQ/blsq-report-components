@@ -1,3 +1,4 @@
+import _ from "lodash";
 import DatePeriods from "../../support/DatePeriods";
 
 export const dsRegistrationPeriods = (dataSet, period) => {
@@ -29,8 +30,8 @@ export const toCompleteness = (
           ? [expectedDataEntry.dataEntryType.dataSetId]
           : expectedDataEntry.dataEntryType.dataSetIds;
 
-        const expectedCount = 0;
-        const completedCount = 0;
+        let expectedCount = 0;
+        let completedCount = 0;
         expectedDataEntry.completedDataEntries = [];
         for (const expectedDataSetId of expectedDataSets) {
           const dataSet = dataSetsById[expectedDataSetId];

@@ -1,3 +1,7 @@
+# @blsq/blsq-report-components@1.1.23
+
+- [general] replace react-export-excel by xlsx: it depends on a github repository that doesn't exist anymore, breaking yarn install. Apps can remove react-export-excel from their package.json, unless they use it themselves
+
 # @blsq/blsq-report-components@1.1.14
 
 - [dataentry] Add support for _level_2_quarterly_nov in data entry

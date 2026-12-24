@@ -147,8 +147,7 @@ describe("fetchInvoiceData", () => {
     expect((await fetchInvoice()).names).toMatchObject({ "single.defaultCoc": "single name" });
   });
 
-  // known bug: crashes
-  it.fails.each(["dataElementGroups", "dataSets"])("works without %s", async (missing) => {
+  it.each(["dataElementGroups", "dataSets"])("works without %s", async (missing) => {
     expect((await fetchInvoice({ [missing]: undefined })).total.value).toBe(1);
   });
 });

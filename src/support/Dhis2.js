@@ -282,7 +282,7 @@ class Dhis2 {
   getDataElementNamesByGroups(dataElementGroupIds) {
     var dataElementsUrl =
       "dataElements.json?pageSize=1000&filter=dataElementGroups.id:in:[" +
-      dataElementGroupIds.join(",") +
+      (dataElementGroupIds || []).join(",") +
       "]&fields=*,categoryCombo[id,name,categoryOptionCombos[id,name]]";
 
     return getInstance().then((d2) => d2.Api.getApi().get(dataElementsUrl));
@@ -291,7 +291,7 @@ class Dhis2 {
   getDataElementNamesByDataSets(dataSetIds) {
     var dataElementsUrl =
       "dataElements.json?pageSize=1000&filter=dataSetElements.dataSet.id:in:[" +
-      dataSetIds.join(",") +
+      (dataSetIds || []).join(",") +
       "]&fields=*,categoryCombo[id,name,categoryOptionCombos[id,name]]";
 
     return getInstance().then((d2) => d2.Api.getApi().get(dataElementsUrl));
@@ -323,8 +323,8 @@ class Dhis2 {
       orgUnits = request.orgUnits;
     }
 
-    const degQuery = request.invoiceType.dataElementGroups.map((deg) => "dataElementGroup=" + deg).join("&");
-    const dsQuery = request.invoiceType.dataSets.map((ds) => "dataSet=" + ds).join("&");
+    const degQuery = (request.invoiceType.dataElementGroups || []).map((deg) => "dataElementGroup=" + deg).join("&");
+    const dsQuery = (request.invoiceType.dataSets || []).map((ds) => "dataSet=" + ds).join("&");
     const periods = [request.year]
       .concat(request.monthlyPeriods)
       .concat(request.quarterPeriods)

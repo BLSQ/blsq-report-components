@@ -7,6 +7,7 @@
 - [browsedata] show the error when the data can't be loaded, instead of loading forever
 - [invoices] load the large invoices faster: removing the duplicated values took 5 seconds for 10 000 values
 - [invoices] name the data elements with a single category option when used with its id (de.coc)
+- [invoices] allow an invoice type without dataElementGroups or dataSets
 
 # @blsq/blsq-report-components@1.1.23
 

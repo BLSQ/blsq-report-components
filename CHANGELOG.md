@@ -8,6 +8,8 @@
 - [invoices] load the large invoices faster: removing the duplicated values took 5 seconds for 10 000 values
 - [invoices] name the data elements with a single category option when used with its id (de.coc)
 - [invoices] allow an invoice type without dataElementGroups or dataSets
+- [contracts] keep the contracts in memory for 5 minutes, instead of loading them again on each screen. They are loaded again after a change of a contract, the changes of the other users can take 5 minutes to appear
+- [general] add "Reload the data" in the menu, to get the latest contracts immediately
 
 # @blsq/blsq-report-components@1.1.23
 

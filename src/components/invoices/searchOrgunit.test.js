@@ -36,9 +36,8 @@ const search = async ({ found = [], contracts, searchValue = "", parent }) => {
 
 const names = (orgUnits) => orgUnits.map((o) => o.fullname);
 
-// known bug: lodash isn't imported
 describe("searchOrgunit", () => {
-  it.fails("adds the contracted org units with the same name, whatever the accents and case", async () => {
+  it("adds the contracted org units with the same name, whatever the accents and case", async () => {
     const contracts = [contract("ou2", "Hôpital B", "/north/ou2"), contract("ou3", "Clinic", "/north/ou3")];
 
     const orgUnits = await search({ searchValue: "HOPITAL", found: [orgUnit("ou1", "Hopital C")], contracts });
@@ -47,20 +46,17 @@ describe("searchOrgunit", () => {
     expect(orgUnits.map((o) => o.activeContracts.length)).toEqual([0, 1]);
   });
 
-  it.fails(
-    "ignores the ones already found, out of the user access or parent, or not contracted for the period",
-    async () => {
-      const contracts = [
-        contract("found", "A", "/north/zone/found"),
-        contract("ok", "B", "/north/zone/ok"),
-        contract("noAccess", "C", "/south/zone/noAccess"),
-        contract("otherParent", "D", "/north/other/otherParent"),
-        contract("expired", "E", "/north/zone/expired", "2015-01-01", "2015-12-31"),
-      ];
+  it("ignores the ones already found, out of the user access or parent, or not contracted for the period", async () => {
+    const contracts = [
+      contract("found", "A", "/north/zone/found"),
+      contract("ok", "B", "/north/zone/ok"),
+      contract("noAccess", "C", "/south/zone/noAccess"),
+      contract("otherParent", "D", "/north/other/otherParent"),
+      contract("expired", "E", "/north/zone/expired", "2015-01-01", "2015-12-31"),
+    ];
 
-      const orgUnits = await search({ found: [orgUnit("found", "A")], contracts, parent: "zone" });
+    const orgUnits = await search({ found: [orgUnit("found", "A")], contracts, parent: "zone" });
 
-      expect(names(orgUnits)).toEqual(["Country > A", "Country > B"]);
-    },
-  );
+    expect(names(orgUnits)).toEqual(["Country > A", "Country > B"]);
+  });
 });

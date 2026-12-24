@@ -202,8 +202,7 @@ describe("createContract", () => {
 });
 
 describe("findLastContract", () => {
-  // known bug: lodash isn't imported
-  it.fails("returns a copy without id of the contract ending last", () => {
+  it("returns a copy without id of the contract ending last", () => {
     const contracts = [
       { id: "c1", endPeriod: "201612" },
       { id: "c2", endPeriod: "201712" },

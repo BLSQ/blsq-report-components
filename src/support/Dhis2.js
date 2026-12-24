@@ -1,3 +1,4 @@
+import _ from "lodash";
 import { init, getInstance, getManifest } from "d2/lib/d2";
 import DatePeriods from "./DatePeriods";
 import PeriodsResolver from "../components/invoices/support/PeriodsResolver";

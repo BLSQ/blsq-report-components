@@ -1,3 +1,4 @@
+import _ from "lodash";
 import React from "react";
 import { getInstance } from "d2/lib/d2";
 import PluginRegistry from "../../core/PluginRegistry";

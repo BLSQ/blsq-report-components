@@ -1,3 +1,4 @@
+import _ from "lodash";
 import React, { useEffect, useState } from "react";
 import MUIDataTable from "mui-datatables";
 import PluginRegistry from "../../core/PluginRegistry";

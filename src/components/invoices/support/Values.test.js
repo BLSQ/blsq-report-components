@@ -111,3 +111,35 @@ it("handle no values and empty values", () => {
     value: " "
   });
 });
+
+it("gives the first value as text", () => {
+  const texts = new Values(
+    { dataValues: [{ dataElement: "comment", period: "2016Q1", value: "to check", orgUnit: "orgunit1" }] },
+    { comment: "Comment" }
+  );
+
+  expect(texts.textByOrgUnit("comment", "orgunit1", "2016Q1")).toEqual({
+    code: "comment",
+    name: "Comment",
+    period: "2016Q1",
+    value: "to check"
+  });
+  expect(texts.textByOrgUnit("comment", "orgunit2", "2016Q1").value).toBeUndefined();
+});
+
+it("assigns the amounts of the formulas, for all the org units or one of them", () => {
+  const formulas = { quantity: { de_id: "de" }, under5: { de_id: "de.coc" } };
+  const amounts = total => [total.quantity.value, total.under5.value];
+
+  expect(amounts(values.assignFormulaAmounts({}, formulas, "2016Q1"))).toEqual([45, 15]);
+  expect(amounts(values.assignFormulaAmountsOrgUnit({}, formulas, "2016Q1", undefined, "orgunit1"))).toEqual([15, 5]);
+});
+
+it("computes the percentage of data elements used by the invoice", () => {
+  const used = new Values({ dataValues: [] }, { de1: "1", de2: "2", de3: "3", de4: "4" });
+  used.amount("de1", "2016Q1");
+  used.amount("de1", "2016Q2");
+
+  expect(used.usedDataElementsRatio()).toBe(25);
+  expect(new Values({ dataValues: [] }, {}).usedDataElementsRatio()).toBe(0);
+});

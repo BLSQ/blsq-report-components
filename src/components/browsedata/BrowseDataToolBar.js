@@ -11,7 +11,8 @@ import DatePeriods from "../../support/DatePeriods";
 import MenuItem from "@material-ui/core/MenuItem";
 import FormControl from "@material-ui/core/FormControl";
 import Select from "@material-ui/core/Select";
-import Excel from "react-export-excel";
+import { downloadXlsx } from "./xlsxExport";
+
 const styles = {
   center: {
     textAlign: "center"
@@ -80,24 +81,20 @@ class InvoiceToolBar extends Component {
       deg => deg.id == dataElementGroupId
     );
     const dataExport = this.props.xlsdata && (
-      <Excel.ExcelFile
-        filename={
-          "data-" +
-          previousPeriod +
-          "-" +
-          (dataElementGroup ? dataElementGroup.name : dataElementGroupId)
-        }
-        element={
-          <IconButton aria-label="Download">
-            <SaveAlt />
-          </IconButton>
+      <IconButton
+        aria-label="Download"
+        onClick={() =>
+          downloadXlsx(
+            this.props.xlsdata,
+            "data-" +
+              previousPeriod +
+              "-" +
+              (dataElementGroup ? dataElementGroup.name : dataElementGroupId)
+          )
         }
       >
-        <Excel.ExcelFile.ExcelSheet
-          dataSet={[this.props.xlsdata]}
-          name="Data"
-        />
-      </Excel.ExcelFile>
+        <SaveAlt />
+      </IconButton>
     );
 
     return (

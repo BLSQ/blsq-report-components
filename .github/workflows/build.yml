@@ -11,12 +11,4 @@ jobs:
         with:
             node-version: 14.x
       - run: yarn install
-      - run: curl -L https://codeclimate.com/downloads/test-reporter/test-reporter-latest-linux-amd64 > "./cc-test-reporter"
-      - run: chmod +x "./cc-test-reporter"
-      - run: ./cc-test-reporter before-build
-        env:
-            CC_TEST_REPORTER_ID: ${{ secrets.CC_TEST_REPORTER_ID }}
       - run: yarn test --coverage
-      - run: ./cc-test-reporter after-build --exit-code $?
-        env:
-            CC_TEST_REPORTER_ID: ${{ secrets.CC_TEST_REPORTER_ID }}

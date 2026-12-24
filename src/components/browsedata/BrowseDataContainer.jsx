@@ -6,6 +6,7 @@ import BrowseDataToolBar from "./BrowseDataToolBar";
 import Cell from "../shared/Cell";
 
 import Loader from "../shared/Loader";
+import Warning from "../shared/Warning";
 
 const styles = theme => ( { 
   table: {
@@ -176,6 +177,9 @@ class BrowseDataContainer extends Component {
       />
     );
     const classes = this.props.classes;
+    if (this.state.error !== undefined) {
+      return <Warning message={this.state.error} />;
+    }
     if (this.state.data == undefined) {
       return (
         <Paper className={classes.root}>
@@ -183,9 +187,6 @@ class BrowseDataContainer extends Component {
           <Loader>Loading</Loader>
         </Paper>
       );
-    }
-    if (this.state.error !== undefined) {
-      return <Warning message={this.state.error} />;
     }
 
    

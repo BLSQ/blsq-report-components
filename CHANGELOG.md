@@ -4,6 +4,7 @@
 - [completeness] import lodash instead of relying on a global
 - [dataentry] encode the values sent to dhis2: a text containing &, + or # was truncated or modified
 - [general] import lodash where it was only working thanks to a global variable
+- [browsedata] show the error when the data can't be loaded, instead of loading forever
 
 # @blsq/blsq-report-components@1.1.23
 

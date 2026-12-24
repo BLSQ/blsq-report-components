@@ -3,8 +3,7 @@ import TestRenderer, { act } from "react-test-renderer";
 import BrowseDataContainer from "./BrowseDataContainer";
 
 describe("BrowseDataContainer", () => {
-  // known bug: keeps showing the loader, and Warning isn't imported
-  it.fails("shows the error when the data can't be loaded", async () => {
+  it("shows the error when the data can't be loaded", async () => {
     const dhis2 = {
       // the load started when mounting never ends, to wait for the next one from the test
       getDataElementGroup: vi

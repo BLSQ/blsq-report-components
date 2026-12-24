@@ -173,14 +173,39 @@ The app and the library must share the same react. If you get an "Invalid hook c
 
 ## Release
 
-1. Adapt the CHANGELOG.md and commit
-2. Bump the version (creates a commit and a tag), then release the package on npm (builds `dist` first)
+Use `npm` for these steps, not `yarn publish` or `bun publish`. You need to be a maintainer of the [npm package](https://www.npmjs.com/package/@blsq/blsq-report-components), with 2FA enabled on your npm account.
+
+1. On an up to date master, rename `# unreleased` in the CHANGELOG.md to `# @blsq/blsq-report-components@x.y.z` and commit
+2. Log in to npm, and check the account
+```
+npm login
+npm whoami
+```
+3. Bump the version (creates a commit and a tag, the working tree must be clean)
 ```
 npm version patch
+```
+4. Check the content of the package: `README.md`, `package.json` and the 4 files of `dist`
+```
+npm publish --dry-run
+```
+5. Release the package on npm (builds `dist` first, with vite), then push the commit and the tag
+```
 npm publish
 git push --follow-tags
 ```
-3. Update downstream application using it : https://bitbucket.org/bluesquare_org/report-inventory/src/master/
+6. Check that the new version is online
+```
+npm view @blsq/blsq-report-components version
+```
+7. Update downstream application using it : https://bitbucket.org/bluesquare_org/report-inventory/src/master/
+
+If `npm publish` fails, fix the cause and rerun it, without bumping the version again:
+
+ - `404 Not Found`: npm doesn't accept your credentials, check `npm whoami` and log in again. A `.npmrc` in the project overrides the one in your home
+ - `403 Two-factor authentication or granular access token with bypass 2fa enabled is required`: pass the code of your authenticator app with `npm publish --otp=<code>`, or use a [granular access token](https://docs.npmjs.com/creating-and-viewing-access-tokens) with read and write access to this package and "Bypass two-factor authentication" ticked
+
+Keep the npm token in `~/.npmrc`, never in the repository.
 
 ## License
 

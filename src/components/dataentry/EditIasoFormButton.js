@@ -17,21 +17,31 @@ const EditIasoFormButton = ({ formId, currentUserId, period, orgUnitId, iasoToke
   }
 
   const iasoEnketoUrl = `${iasoHost}/api/enketo/public_create_url/`;
-  const returnUrl = encodeURIComponent(window.location.href);
 
   const handleClick = async () => {
     setLoading(true);
     try {
-      const resp = await fetch(
-        `${iasoEnketoUrl}?token=${iasoToken}&form_id=${formId}&period=${period}&external_user_id=${currentUserId}&external_org_unit_id=${orgUnitId}&to_export=true&return_url=${returnUrl}`,
-      ).then((r) => r.json());
-      if (resp.url) {
-        window.location.href = resp.url;
-      } else {
-        alert("Sorry we can't contact iaso " + JSON.stringify(resp));
+      const params = new URLSearchParams({
+        token: iasoToken,
+        form_id: formId,
+        period: period,
+        external_user_id: currentUserId,
+        external_org_unit_id: orgUnitId,
+        to_export: "true",
+        return_url: window.location.href,
+      });
+      const response = await fetch(`${iasoEnketoUrl}?${params}`);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} ${(await response.text()).slice(0, 300)}`);
       }
+      const body = await response.json();
+      if (!body.url) {
+        throw new Error("no url in the response " + JSON.stringify(body).slice(0, 300));
+      }
+      // dhis2 >= 2.42 displays the apps in an iframe and enketo refuses to be framed (X-Frame-Options: deny)
+      window.top.location.href = body.url;
     } catch (error) {
-      alert("Sorry we can't contact iaso " + JSON.stringify(error));
+      alert("Sorry we can't contact iaso : " + error.message);
     } finally {
       setLoading(false);
     }

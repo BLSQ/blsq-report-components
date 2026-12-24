@@ -356,7 +356,7 @@ class Dhis2 {
           }
         });
         // datavalue can have been loaded in deg and ds, might cause doubled amounts
-        dataValues = _.uniqWith(dataValues, _.isEqual);
+        dataValues = _.uniqBy(dataValues, (value) => JSON.stringify(Object.entries(value).sort()));
         return { dataValues };
       });
   }

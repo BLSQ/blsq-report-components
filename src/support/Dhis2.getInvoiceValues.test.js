@@ -73,8 +73,7 @@ describe("getInvoiceValues", () => {
     expect(dataValues).toEqual([dataValue(1), dataValue(2), dataValue(2, "5"), dataValue(3)]);
   });
 
-  // known bug: compares each value with all the others: 4000 values take 1 second, 20 000 take 20
-  it.fails("stays fast with a lot of values", async () => {
+  it("stays fast with a lot of values", async () => {
     const values = () => Array.from({ length: 2000 }, (_, index) => dataValue(index));
     const start = performance.now();
 

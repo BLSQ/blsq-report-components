@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Cell renders amount with provided field 1`] = `
+exports[`Cell > renders amount with provided field 1`] = `
 <td
   className="Cell-cellAmount-5"
   title="demo 
@@ -12,7 +12,7 @@ demo code 2016Q3"
 </td>
 `;
 
-exports[`Cell renders amount with provided field and unit 1`] = `
+exports[`Cell > renders amount with provided field and unit 1`] = `
 <td
   className="Cell-cellAmount-5"
   title="demo 
@@ -24,7 +24,7 @@ demo code 2016Q3"
 </td>
 `;
 
-exports[`Cell renders custom renderer for field 1`] = `
+exports[`Cell > renders custom renderer for field 1`] = `
 <td
   className="Cell-cellAmount-5"
   title="demo 
@@ -36,7 +36,7 @@ demo code 2016Q3"
 </td>
 `;
 
-exports[`Cell renders custom renderer for self 1`] = `
+exports[`Cell > renders custom renderer for self 1`] = `
 <td
   className="Cell-cellCenter-7"
   title=""
@@ -45,7 +45,7 @@ exports[`Cell renders custom renderer for self 1`] = `
 </td>
 `;
 
-exports[`Cell renders empty percentage with provided field 1`] = `
+exports[`Cell > renders empty percentage with provided field 1`] = `
 <td
   className="Cell-cellQuantity-4"
   title="emptyScore 
@@ -57,7 +57,7 @@ demo code 2016Q3"
 </td>
 `;
 
-exports[`Cell renders percentage with provided field 1`] = `
+exports[`Cell > renders percentage with provided field 1`] = `
 <td
   className="Cell-cellQuantity-4"
   title="demo 
@@ -71,7 +71,7 @@ demo code 2016Q3"
 </td>
 `;
 
-exports[`Cell renders percentage with provided field 2`] = `
+exports[`Cell > renders percentage with provided field 2`] = `
 <td
   className="Cell-cellQuantity-4"
   title="demo 
@@ -85,7 +85,7 @@ demo code 2016Q3"
 </td>
 `;
 
-exports[`Cell renders percentage with provided field 3`] = `
+exports[`Cell > renders percentage with provided field 3`] = `
 <td
   className="Cell-cellQuantity-4"
   title="score 
@@ -97,7 +97,7 @@ demo code 2016Q3"
 </td>
 `;
 
-exports[`Cell renders text from nested field with link 1`] = `
+exports[`Cell > renders text from nested field with link 1`] = `
 <td
   className="Cell-cellText-2"
   title=""
@@ -113,7 +113,7 @@ exports[`Cell renders text from nested field with link 1`] = `
 </td>
 `;
 
-exports[`Cell renders text with self field 1`] = `
+exports[`Cell > renders text with self field 1`] = `
 <td
   className="Cell-cellText-2"
   title=""
@@ -122,7 +122,7 @@ exports[`Cell renders text with self field 1`] = `
 </td>
 `;
 
-exports[`Cell renders title with self field 1`] = `
+exports[`Cell > renders title with self field 1`] = `
 <td
   className="Cell-cellCenter-7"
   title=""
@@ -131,7 +131,7 @@ exports[`Cell renders title with self field 1`] = `
 </td>
 `;
 
-exports[`Cell renders undefined percentage with provided field 1`] = `
+exports[`Cell > renders undefined percentage with provided field 1`] = `
 <td
   className="Cell-cellQuantity-4"
   title="undefinedScore 

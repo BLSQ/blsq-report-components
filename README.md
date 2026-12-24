@@ -2,7 +2,7 @@
 
 > blsq-report-components
 
-[![NPM](https://img.shields.io/npm/v/@blsq/blsq-report-components.svg)](https://www.npmjs.com/package/@blsq/blsq-report-components) [![JavaScript Style Guide](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://standardjs.com) [![Build Status](https://travis-ci.com/BLSQ/blsq-report-components.svg?branch=master)](https://travis-ci.com/BLSQ/blsq-report-components)
+[![NPM](https://img.shields.io/npm/v/@blsq/blsq-report-components.svg)](https://www.npmjs.com/package/@blsq/blsq-report-components) [![Build](https://github.com/BLSQ/blsq-report-components/actions/workflows/build.yml/badge.svg)](https://github.com/BLSQ/blsq-report-components/actions/workflows/build.yml)
 
 ## Install
 
@@ -15,6 +15,8 @@ or if you are more extreme, living on the edge, use the github repo and yarn
 ```bash
 yarn add https://github.com/BLSQ/blsq-report-components
 ```
+
+This builds the library during the install, so it needs node >= 20.19 or >= 22.12 (the npm release has no such constraint).
 
 ## Usage
 
@@ -106,37 +108,74 @@ if its a component you can drop that in your jsx all the "core.drawerLinks" will
 
 # Development
 
+You need:
+ - [node](https://nodejs.org) 22, to run the build and the tests
+ - [bun](https://bun.sh/docs/installation) 1.3, to install the dependencies and run the scripts: `curl -fsSL https://bun.sh/install | bash`
+
 ```
 git clone git@github.com:BLSQ/blsq-report-components.git
 cd blsq-report-components
-yarn install
-yarn test
+bun install
+bun run test
 ```
+
+| command              | what it does                                              |
+| -------------------- | --------------------------------------------------------- |
+| `bun install`        | install the dependencies (`bun.lock`) and build `dist`    |
+| `bun run test`       | run the tests once (vitest)                               |
+| `bun run test:watch` | rerun the tests when a file changes                       |
+| `bun run lint`       | report the problems found by oxlint                       |
+| `bun run build`      | build `dist`                                              |
+| `bun run start`      | rebuild `dist` when a file changes                        |
+
+Use `bun run test`, not `bun test`: the latter starts bun's own test runner instead of vitest.
+
+To add or upgrade a dependency use `bun add`, `bun add --dev` or `bun update`, and commit `bun.lock`. `bun audit` lists the known vulnerabilities.
+
+You might need to update the snapshots (assertion based on latest recorded data)
+
+```
+bun run test -u
+```
+
+## Build
+
+[vite](https://vite.dev) builds `src/index.js`, see `vite.config.mjs`:
+
+ - `dist/index.es.js` (es modules) and `dist/index.js` (commonjs), with their sourcemaps
+ - the packages (react, material-ui, ...) are not bundled, the app provides them
+ - the syntax is converted to es2015: the report apps use webpack 4, which can't parse recent syntax
+
+Files containing jsx must have the `.jsx` extension, or the build fails with `Unexpected JSX expression`.
+
+## Try your changes in a report app
+
+The report apps still use yarn, so link with yarn (`bun link` isn't visible from them).
+
+In blsq-report-components
 
 ```
 yarn link
-yarn start
+bun run start
 ```
 
+In the report app
+
 ```
-cd example
-yarn start
 yarn link @blsq/blsq-report-components
-yarn link ../node_modules/react
+yarn start
 ```
 
-you might need to upgrade jest snapshots (assertion based on latest recorded data)
-
-```
-yarn test -- --updateSnapshot
-```
+The app and the library must share the same react. If you get an "Invalid hook call" error, add an alias for `react` in the `config-overrides.js` of the app.
 
 ## Release
 
-1. Adapt the CHANGELOG.md
-2. Release the package on npm
+1. Adapt the CHANGELOG.md and commit
+2. Bump the version (creates a commit and a tag), then release the package on npm (builds `dist` first)
 ```
-yarn publish
+npm version patch
+npm publish
+git push --follow-tags
 ```
 3. Update downstream application using it : https://bitbucket.org/bluesquare_org/report-inventory/src/master/
 

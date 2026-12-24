@@ -1,3 +1,8 @@
+# unreleased
+
+- [general] build with vite and bun instead of rollup, babel and yarn: nothing to change in the apps using the npm release, but installing from the github url now needs node >= 20.19
+- [completeness] import lodash instead of relying on a global
+
 # @blsq/blsq-report-components@1.1.23
 
 - [general] replace react-export-excel by xlsx: it depends on a github repository that doesn't exist anymore, breaking yarn install. Apps can remove react-export-excel from their package.json, unless they use it themselves

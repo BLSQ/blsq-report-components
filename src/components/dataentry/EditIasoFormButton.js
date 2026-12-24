@@ -34,9 +34,12 @@ const EditIasoFormButton = ({ formId, currentUserId, period, orgUnitId, iasoToke
       if (!response.ok) {
         throw new Error(`HTTP ${response.status} ${(await response.text()).slice(0, 300)}`);
       }
-      const { url } = await response.json();
+      const body = await response.json();
+      if (!body.url) {
+        throw new Error("no url in the response " + JSON.stringify(body).slice(0, 300));
+      }
       // dhis2 >= 2.42 displays the apps in an iframe and enketo refuses to be framed (X-Frame-Options: deny)
-      window.top.location.href = url;
+      window.top.location.href = body.url;
     } catch (error) {
       alert("Sorry we can't contact iaso : " + error.message);
     } finally {

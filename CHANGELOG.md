@@ -1,4 +1,4 @@
-# unreleased
+# @blsq/blsq-report-components@1.1.24
 
 - [general] build with vite and bun instead of rollup, babel and yarn: nothing to change in the apps using the npm release, but installing from the github url now needs node >= 20.19
 - [completeness] import lodash instead of relying on a global

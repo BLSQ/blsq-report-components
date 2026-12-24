@@ -154,6 +154,7 @@
   "lock": "Verrouiller",
   "unlock": "Déverrouiller",
   "lock_unlock": "Verrouiller/Déverrouiller",
+  "reload_data": "Recharger les données",
   "report_and_invoices": "Rapports & factures",
   "save": "Sauver",
   "search": "Recherche",

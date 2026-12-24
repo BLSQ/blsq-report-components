@@ -158,6 +158,7 @@
   "lock": "Lock",
   "unlock": "Unlock",
   "lock_unlock": "Lock/Unlock",
+  "reload_data": "Reload the data",
   "report_and_invoices": "Report & Invoices",
   "save": "Save",
   "search": "Search",

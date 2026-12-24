@@ -82,7 +82,7 @@ class InvoiceService {
           de.name + " - " + catOptionCombo.name;
       });
     } else if (categoryOptionCombos.length != 0) {
-      names[de.id + "." + categoryOptionCombos[0].name] = de.name;
+      names[de.id + "." + categoryOptionCombos[0].id] = de.name;
     }
     return names;
   }

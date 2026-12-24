@@ -143,8 +143,7 @@ describe("fetchInvoiceData", () => {
     });
   });
 
-  // known bug: named after the name of the category option, instead of its id
-  it.fails("names a data element with a single category option", async () => {
+  it("names a data element with a single category option", async () => {
     expect((await fetchInvoice()).names).toMatchObject({ "single.defaultCoc": "single name" });
   });
 

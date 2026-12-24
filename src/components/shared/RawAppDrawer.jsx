@@ -11,6 +11,7 @@ import ListItem from "@material-ui/core/ListItem";
 import ListItemIcon from "@material-ui/core/ListItemIcon";
 import ListItemText from "@material-ui/core/ListItemText";
 import Dashboard from "@material-ui/icons/Dashboard";
+import Refresh from "@material-ui/icons/Refresh";
 
 import { withTranslation } from "react-i18next";
 import ExtensionsComponent from "../core/ExtensionsComponent";
@@ -38,7 +39,7 @@ const styles = (theme) => ({
 
 const useStyles = makeStyles((theme) => styles(theme));
 const RawAppDrawer = (props) => {
-  const { drawerLinks } = props;
+  const { drawerLinks, t } = props;
   const drawerOpen = useSelector((state) => state.drawer.isOpen);
   const period = useSelector((state) => state.period.current);
   const dispatch = useDispatch();
@@ -72,6 +73,14 @@ const RawAppDrawer = (props) => {
         <Divider />
         <DrawerLinks period={period} {...props}/>
         <ExtensionsComponent extensionKey="core.drawerLinks" {...props} period={period}/>
+        <Divider />
+        {/* the data kept in memory, like the contracts, is loaded again with the page */}
+        <ListItem button onClick={() => window.location.reload()}>
+          <ListItemIcon>
+            <Refresh />
+          </ListItemIcon>
+          <ListItemText primary={t("reload_data")} />
+        </ListItem>
       </List>
     </Drawer>
   );

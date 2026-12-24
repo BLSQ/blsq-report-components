@@ -27,8 +27,7 @@ describe("setDataValue", () => {
     expect(await receivedParams(value)).toEqual({ de: "de1", co: "coc1", ds: "ds1", ou: "ou1", pe: "2016Q1", value });
   });
 
-  // known bug: the value isn't encoded, dhis2 receives it truncated or modified
-  it.fails.each(["a & b", "1+1", "n#1", "100%25"])("sends %j", async (value) => {
+  it.each(["a & b", "1+1", "n#1", "100%25"])("sends %j", async (value) => {
     expect((await receivedParams(value)).value).toBe(value);
   });
 });

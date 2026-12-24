@@ -2,6 +2,7 @@
 
 - [general] build with vite and bun instead of rollup, babel and yarn: nothing to change in the apps using the npm release, but installing from the github url now needs node >= 20.19
 - [completeness] import lodash instead of relying on a global
+- [dataentry] encode the values sent to dhis2: a text containing &, + or # was truncated or modified
 
 # @blsq/blsq-report-components@1.1.23
 

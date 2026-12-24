@@ -106,7 +106,7 @@ class Dhis2 {
       "&pe=" +
       value.pe +
       "&value=" +
-      value.value;
+      encodeURIComponent(value.value);
     return getInstance().then((d2) => d2.Api.getApi().post(url));
   }
 

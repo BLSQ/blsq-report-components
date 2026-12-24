@@ -1,6 +1,8 @@
 # @blsq/blsq-report-components@1.1.23
 
 - [general] replace react-export-excel by xlsx: it depends on a github repository that doesn't exist anymore, breaking yarn install. Apps can remove react-export-excel from their package.json, unless they use it themselves
+- [dataentry] open the iaso form in the whole tab: DHIS2 >= 2.42 displays the apps in an iframe and enketo refuses to be framed
+- [dataentry] show the http status and message when iaso can't return the enketo url
 
 # @blsq/blsq-report-components@1.1.14
 

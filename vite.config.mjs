@@ -17,5 +17,9 @@ export default defineConfig({
       external: /^(?!@oxc-project\/)[^./\0]/,
     },
   },
-  test: { environment: "jsdom", globals: true },
+  test: {
+    environment: "jsdom",
+    globals: true,
+    coverage: { include: ["src/**/*.{js,jsx}"], reporter: ["text-summary", "json-summary", "html"] },
+  },
 });

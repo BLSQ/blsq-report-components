@@ -1,3 +1,4 @@
+import _ from "lodash";
 import { init, getInstance, getManifest } from "d2/lib/d2";
 import DatePeriods from "./DatePeriods";
 import PeriodsResolver from "../components/invoices/support/PeriodsResolver";
@@ -106,7 +107,7 @@ class Dhis2 {
       "&pe=" +
       value.pe +
       "&value=" +
-      value.value;
+      encodeURIComponent(value.value);
     return getInstance().then((d2) => d2.Api.getApi().post(url));
   }
 

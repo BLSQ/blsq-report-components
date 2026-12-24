@@ -119,14 +119,15 @@ bun install
 bun run test
 ```
 
-| command              | what it does                                              |
-| -------------------- | --------------------------------------------------------- |
-| `bun install`        | install the dependencies (`bun.lock`) and build `dist`    |
-| `bun run test`       | run the tests once (vitest)                               |
-| `bun run test:watch` | rerun the tests when a file changes                       |
-| `bun run lint`       | report the problems found by oxlint                       |
-| `bun run build`      | build `dist`                                              |
-| `bun run start`      | rebuild `dist` when a file changes                        |
+| command                 | what it does                                              |
+| ----------------------- | --------------------------------------------------------- |
+| `bun install`           | install the dependencies (`bun.lock`) and build `dist`    |
+| `bun run test`          | run the tests once (vitest)                               |
+| `bun run test:watch`    | rerun the tests when a file changes                       |
+| `bun run test:coverage` | run them once with the coverage (`coverage/index.html`)    |
+| `bun run lint`          | report the problems found by oxlint                       |
+| `bun run build`         | build `dist`                                              |
+| `bun run start`         | rebuild `dist` when a file changes                        |
 
 Use `bun run test`, not `bun test`: the latter starts bun's own test runner instead of vitest.
 
@@ -147,6 +148,8 @@ bun run test -u
  - the syntax is converted to es2015: the report apps use webpack 4, which can't parse recent syntax
 
 Files containing jsx must have the `.jsx` extension, or the build fails with `Unexpected JSX expression`.
+
+On each pull request, the CI comments the size of the bundle and the coverage, compared to the target branch (`scripts/buildReport.mjs`).
 
 ## Try your changes in a report app
 

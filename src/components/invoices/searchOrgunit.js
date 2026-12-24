@@ -1,3 +1,4 @@
+import _ from "lodash";
 import PluginRegistry from "../core/PluginRegistry";
 
 function hasAccess(contract, user) {

@@ -84,6 +84,8 @@ const GenerateTablesButton = ({ creationDate }) => {
       if (uncompletedTasks.length === 0) {
         setPollingStatus(STOPPED);
         setPollingId(undefined);
+        // the sql view of the contracts uses these tables
+        PluginRegistry.extension("contracts.service")?.clearCache();
         setLastExecutionDate(getLastExecutionDate(tasks));
       } else {
         setPollingStatus(RUNNING);

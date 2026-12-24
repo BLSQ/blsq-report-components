@@ -115,6 +115,121 @@ describe("findAll", () => {
   });
 });
 
+describe("cache of the contracts", () => {
+  const contractsResponse = () => ({
+    headers: HEADERS,
+    rows: [row("c1", "ou1", JSON.stringify(values("2016-01-01", "2016-12-31")))],
+  });
+  const fieldValues = { orgUnit: { id: "ou1" }, contract_start_date: "2016-01-01" };
+  const contract = { id: "c1", orgUnit: { id: "ou1" }, fieldValues };
+
+  let api;
+  let service;
+  beforeEach(() => {
+    vi.useFakeTimers();
+    api = {
+      get: vi.fn(async () => contractsResponse()),
+      post: vi.fn(async () => ({ status: "OK" })),
+      update: vi.fn(async () => ({ status: "OK" })),
+      delete: vi.fn(async () => ({ status: "OK" })),
+    };
+    service = newService(api);
+  });
+  afterEach(() => vi.useRealTimers());
+
+  const expectLoadedTimes = (times) => expect(api.get, "number of requests to dhis2").toHaveBeenCalledTimes(times);
+
+  it("loads the contracts once for several screens, even at the same time", async () => {
+    await Promise.all([service.findAll(), service.findAll()]);
+    await service.fetchContracts();
+
+    expectLoadedTimes(1);
+  });
+
+  it("loads them again after 5 minutes", async () => {
+    await service.findAll();
+    vi.advanceTimersByTime(5 * 60 * 1000 - 1);
+    await service.findAll();
+    expectLoadedTimes(1);
+
+    vi.advanceTimersByTime(1);
+    await service.findAll();
+    expectLoadedTimes(2);
+  });
+
+  it("gives its own contracts to each screen, as they modify them", async () => {
+    const [first] = await service.findAll();
+    first.orgUnit.ancestors.pop();
+    first.orgUnit.bankInfos = "bank";
+    first.fieldValues.contract_type = "PCA";
+
+    const [second] = await service.findAll();
+
+    expect(second.orgUnit.ancestors).toHaveLength(2);
+    expect(second.orgUnit.bankInfos).toBeUndefined();
+    expect(second.fieldValues.contract_type).toBe("PMA");
+  });
+
+  const changes = [
+    ["createContract", "post", () => service.createContract(["ou1"], contract)],
+    ["createContracts", "post", () => service.createContracts([contract])],
+    ["updateContract", "update", () => service.updateContract(contract)],
+    ["deleteContract", "delete", () => service.deleteContract(contract)],
+  ];
+
+  it.each(changes)("loads them again after %s, and returns the response of dhis2", async (_name, _method, change) => {
+    await service.findAll();
+
+    expect(await change()).toEqual({ status: "OK" });
+
+    await service.findAll();
+    expectLoadedTimes(2);
+  });
+
+  it.each(changes)("loads them again when %s fails, and still gives the error", async (_name, method, change) => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    await service.findAll();
+    api[method].mockRejectedValue(new Error("conflict"));
+
+    await expect(change()).rejects.toThrow("conflict");
+
+    await service.findAll();
+    expectLoadedTimes(2);
+  });
+
+  it("doesn't keep the contracts requested before a change but received after", async () => {
+    let answer;
+    api.get.mockImplementationOnce(() => new Promise((resolve) => (answer = resolve)));
+    const beforeChange = service.findAll();
+    await service.deleteContract(contract);
+    answer(contractsResponse());
+    await beforeChange;
+
+    await service.findAll();
+    expectLoadedTimes(2);
+  });
+
+  it("doesn't keep an error", async () => {
+    api.get.mockRejectedValueOnce(new Error("timeout"));
+    await expect(service.findAll()).rejects.toThrow("timeout");
+
+    expect(await service.findAll()).toHaveLength(1);
+  });
+
+  it("an old request failing late doesn't remove the newer contracts", async () => {
+    let fail;
+    api.get.mockImplementationOnce(() => new Promise((_resolve, reject) => (fail = reject)));
+    const old = service.findAll();
+    service.clearCache();
+    await service.findAll();
+    fail(new Error("timeout"));
+    await expect(old).rejects.toThrow("timeout");
+
+    await service.findAll();
+    expectLoadedTimes(2);
+  });
+});
+
 describe("computeContracts", () => {
   const statusById = (contracts) => Object.fromEntries(contracts.map((c) => [c.id, c.status]));
 

@@ -3,6 +3,9 @@ import PluginRegistry from "../core/PluginRegistry";
 import { getOrgUnitCoverage, checkSubContractCoverage, checkNonVisibleOverlap, getOverlaps } from "./utils/index";
 import { getStartDateFromPeriod, getEndDateFromPeriod, getQuarterFromDate } from "./utils/periodsUtils";
 
+// long enough to move between the screens, short enough to see the changes of the other users
+const CACHE_DURATION_MS = 5 * 60 * 1000;
+
 class ContractService {
   constructor(api, program, allEventsSqlViewId) {
     this.api = api;
@@ -88,12 +91,41 @@ class ContractService {
     return contractsOverlaps;
   };
 
+  clearCache() {
+    this.cache = undefined;
+  }
+
+  // only the response is cached: the screens modify the contracts, so each call builds its own
+  fetchRawEvents() {
+    if (this.cache && Date.now() < this.cache.expiresAt) {
+      return this.cache.response;
+    }
+    const response = this.api.get(
+      "sqlViews/" + this.allEventsSqlViewId + "/data.json?var=programId:" + this.program.id + "&paging=false",
+    );
+    const cache = { response, expiresAt: Date.now() + CACHE_DURATION_MS };
+    this.cache = cache;
+    response.catch(() => {
+      if (this.cache === cache) {
+        this.clearCache();
+      }
+    });
+    return response;
+  }
+
+  // even when it fails: dhis2 may have saved a part of the contracts
+  async clearCacheAfter(change) {
+    try {
+      return await change;
+    } finally {
+      this.clearCache();
+    }
+  }
+
   async findAll() {
     let events;
 
-    const rawEvents = await this.api.get(
-      "sqlViews/" + this.allEventsSqlViewId + "/data.json?var=programId:" + this.program.id + "&paging=false",
-    );
+    const rawEvents = await this.fetchRawEvents();
     const indexes = {};
     const headers = rawEvents.listGrid ? rawEvents.listGrid.headers : rawEvents.headers;
     const rows = rawEvents.listGrid ? rawEvents.listGrid.rows : rawEvents.rows;
@@ -339,7 +371,7 @@ class ContractService {
   }
 
   async deleteContract(contract) {
-    const res = await this.api.delete("events/" + contract.id);
+    const res = await this.clearCacheAfter(this.api.delete("events/" + contract.id));
     return res;
   }
 
@@ -352,7 +384,7 @@ class ContractService {
     } catch (ignore) {
       console.log("probably no access to right to assign the orgunit", ignore.message);
     }
-    const res = await this.api.post("events", { events });
+    const res = await this.clearCacheAfter(this.api.post("events", { events }));
     return res;
   }
 
@@ -366,14 +398,16 @@ class ContractService {
     } catch (ignore) {
       console.log("probably no access to right to assign the orgunit", ignore.message);
     }
-    const res = await this.api.post("events", { events });
+    const res = await this.clearCacheAfter(this.api.post("events", { events }));
     return res;
   }
   async updateContract(contract) {
     const event = this.getEvent(contract.fieldValues, contract.fieldValues.orgUnit.id);
-    const res = await this.api.update(`events/${contract.id}`, {
-      event,
-    });
+    const res = await this.clearCacheAfter(
+      this.api.update(`events/${contract.id}`, {
+        event,
+      }),
+    );
     return res;
   }
 }
